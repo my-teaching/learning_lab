@@ -1,0 +1,11 @@
+{
+  "name": "database-learning-lab",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "test": "node --test 01-crud/javascript/tests/repositories.test.mjs 01-crud/javascript/tests/quickstart.test.mjs"
+  }
+}

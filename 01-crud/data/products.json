@@ -1,0 +1,23 @@
+{
+  "next_id": 4,
+  "products": [
+    {
+      "id": 1,
+      "name": "Клавиатура",
+      "price_cents": 250000,
+      "quantity": 15
+    },
+    {
+      "id": 2,
+      "name": "Мышь",
+      "price_cents": 150000,
+      "quantity": 30
+    },
+    {
+      "id": 3,
+      "name": "Монитор",
+      "price_cents": 2200000,
+      "quantity": 8
+    }
+  ]
+}

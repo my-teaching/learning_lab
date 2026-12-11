@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Первые шаги CRUD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+    <header>
+        <p class="eyebrow">Database Learning Lab · Уроки 01–02</p>
+        <h1>Первые четыре операции</h1>
+        <p>Меняйте данные и сразу смотрите, что вернула функция. Сервер и база данных пока не нужны.</p>
+    </header>
+    <section>
+        <h2>1. Выберите, с чем работаем</h2>
+        <div class="switch">
+            <button type="button" id="numbers-mode" aria-pressed="true">Массив чисел</button>
+            <button type="button" id="objects-mode" aria-pressed="false">Карточки товаров</button>
+        </div>
+        <p id="mode-help">Индекс — позиция элемента, начиная с нуля.</p>
+        <div class="scroll"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div>
+    </section>
+    <section>
+        <h2>2. Выполните операцию</h2>
+        <div class="switch" id="operations">
+            <button type="button" data-op="create" aria-pressed="true">Create · добавить</button>
+            <button type="button" data-op="read" aria-pressed="false">Read · прочитать</button>
+            <button type="button" data-op="update" aria-pressed="false">Update · изменить</button>
+            <button type="button" data-op="delete" aria-pressed="false">Delete · удалить</button>
+        </div>
+        <p id="operation-help"></p>
+        <form id="operation-form">
+            <label id="key-field" hidden><span id="key-label">Индекс</span><input id="key" type="number" step="1" value="1"></label>
+            <label id="value-field">Новое значение<input id="value" type="number" step="1" value="40"></label>
+            <label id="name-field" hidden>Название<input id="name" value="Наушники"></label>
+            <label id="price-field" hidden>Цена в копейках<input id="price" type="number" step="1" value="350000"></label>
+            <label id="quantity-field" hidden>Количество<input id="quantity" type="number" step="1" value="10"></label>
+            <button type="submit" id="execute">Выполнить</button>
+            <button type="button" id="read-all">Read · получить всё</button>
+            <button type="button" id="reset">Вернуть исходные данные</button>
+        </form>
+        <p id="message" role="status">Начните с Create.</p>
+    </section>
+    <section>
+        <h2>3. Посмотрите результат</h2>
+        <p>Функция может менять данные и возвращать результат независимо друг от друга.</p>
+        <div class="grid">
+            <div><h3>Вызов</h3><pre id="call">—</pre></div>
+            <div><h3>Возвращаемое значение</h3><pre id="result">—</pre></div>
+            <div><h3>До операции</h3><pre id="before">—</pre></div>
+            <div><h3>После операции</h3><pre id="after">—</pre></div>
+        </div>
+        <h3>Как это соотносится с SQL и HTTP?</h3>
+        <p id="mapping">Выберите действие. SQL и HTTP здесь только для сравнения, запросы не выполняются.</p>
+    </section>
+    <section>
+        <h2>Мини-эксперимент</h2>
+        <p>В режиме чисел добавьте 40, измените индекс 1 на 25 и удалите индекс 0. Затем попробуйте удалить индекс 99. В режиме карточек удалите ID 1, а затем прочитайте ID 2: он не поменялся, хотя индекс уже другой. Проверьте отрицательное количество.</p>
+        <p>Данные хранятся в памяти браузера: перезагрузка их сбросит. Это только первый учебный уровень, не SQLite.</p>
+    </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

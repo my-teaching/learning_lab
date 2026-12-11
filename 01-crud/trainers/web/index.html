@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CRUD — от интерфейса до хранилища</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+    <header>
+        <p class="eyebrow">Database Learning Lab · Урок 09</p>
+        <h1>Складской учёт</h1>
+        <p id="info">Подключение…</p>
+        <p>В отличие от первого тренажёра, здесь браузер действительно обращается к локальному серверу. Попробуйте CRUD и проследите HTTP-ответ.</p>
+    </header>
+    <section class="steps">
+        <h2>Как пройти лабораторию</h2>
+        <ol>
+            <li>Добавьте товар. Найдите его ID в ответе 201.</li>
+            <li>Нажмите «Прочитать» в его строке и изучите ответ 200.</li>
+            <li>Измените карточку. Для PATCH включите флажок и обнулите количество.</li>
+            <li>Удалите товар; попробуйте прочитать его ID повторно. Получите 404.</li>
+        </ol>
+        <p>Журнал ниже показывает настоящие HTTP-запросы. Схема слоёв поясняет их путь, но не является SQL-трассировкой.</p>
+    </section>
+    <section>
+        <h2>1. Read — продукция</h2>
+        <div class="toolbar">
+            <label>Поиск по названию<input id="search" placeholder="Например: мышь"></label>
+            <button id="refresh">Получить список (GET)</button>
+        </div>
+        <div class="scroll">
+            <table>
+                <thead><tr><th>ID</th><th>Название</th><th>Цена</th><th>Остаток</th><th>Действия</th></tr></thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+        <div class="toolbar">
+            <label>Прочитать конкретный ID<input id="read-id" type="number" min="1" step="1" value="1"></label>
+            <button id="read-one">Read by ID (GET)</button>
+        </div>
+    </section>
+    <section>
+        <h2 id="form-title">2. Create — добавление товара</h2>
+        <form id="product">
+            <label>Название<input name="name" required maxlength="100"></label>
+            <label>Цена в копейках<input name="price_cents" type="number" min="0" max="1000000000" step="1" required></label>
+            <label>Количество<input name="quantity" type="number" min="0" max="1000000" step="1" required></label>
+            <label id="patch-option" hidden><input id="partial" type="checkbox"> Изменить только количество (PATCH), остальные поля оставить прежними</label>
+            <button type="submit" id="save">Добавить (POST)</button>
+            <button type="button" id="cancel">Отмена</button>
+        </form>
+        <p id="message" role="status"></p>
+    </section>
+    <section>
+        <h2>3. Путь операции</h2>
+        <div class="flow"><span>Браузер</span><span>HTTP-контроллер</span><span>Service</span><span id="repo">Repository</span><span>Данные</span></div>
+        <p id="explanation">Выберите операцию, чтобы увидеть её запрос и ответ.</p>
+        <div class="grid">
+            <div><h3>Последний запрос</h3><pre id="request">—</pre></div>
+            <div><h3>Последний ответ</h3><pre id="response">—</pre></div>
+        </div>
+        <details open><summary>История запросов</summary><pre id="log" aria-live="polite"></pre></details>
+        <h3>Проверьте ошибку</h3>
+        <p>Обычная форма проверяет ввод. Эта кнопка специально отправит отрицательное количество напрямую серверу: он тоже обязан отклонить данные.</p>
+        <button id="bad-input">Отправить некорректный Create</button>
+        <button id="missing">Прочитать отсутствующий ID</button>
+    </section>
+    <section>
+        <h2>4. Эксперимент с хранилищем</h2>
+        <p>Создайте товар, остановите сервер Ctrl+C и запустите снова. При memory данные сбросятся; JSON и SQLite сохранят их. Режим выбирается аргументом команды запуска сервера. Не требуется писать три интерфейса.</p>
+    </section>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

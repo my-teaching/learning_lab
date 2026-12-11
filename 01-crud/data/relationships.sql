@@ -1,0 +1,10 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE suppliers(id INTEGER PRIMARY KEY,name TEXT NOT NULL);
+CREATE TABLE materials(id INTEGER PRIMARY KEY,name TEXT NOT NULL,supplier_id INTEGER REFERENCES suppliers(id),quantity INTEGER NOT NULL CHECK(quantity>=0));
+CREATE TABLE products(id INTEGER PRIMARY KEY,name TEXT NOT NULL);
+CREATE TABLE product_materials(product_id INTEGER REFERENCES products(id),material_id INTEGER REFERENCES materials(id),quantity INTEGER NOT NULL CHECK(quantity>0),PRIMARY KEY(product_id,material_id));
+CREATE TABLE supply_requests(request_key TEXT PRIMARY KEY,material_id INTEGER NOT NULL REFERENCES materials(id),quantity INTEGER NOT NULL CHECK(quantity>0));
+INSERT INTO suppliers VALUES(1,'ЛесПром');
+INSERT INTO materials VALUES(1,'Древесина',1,10);
+INSERT INTO products VALUES(1,'Стол');
+INSERT INTO product_materials VALUES(1,1,4);
